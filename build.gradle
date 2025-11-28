@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8);
+    }
+}
+
+group = 'com.globant'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'com.oracle.database.jdbc:ojdbc8:23.4.0.24.05'
+    implementation 'net.snowflake:snowflake-jdbc:3.14.4'
+}
+
+test {
+    useJUnitPlatform()
+}
